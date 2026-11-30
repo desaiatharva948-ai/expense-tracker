@@ -1,27 +1,32 @@
 
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
+import os
+
+from flask import Flask, render_template
 
 from config import Config
+from app.extensions import db
 
 
-# Initialize SQLAlchemy
-db = SQLAlchemy()
-
-
-def create_app():
-    # Create Flask application
+def create_app(config_class=Config):
     app = Flask(__name__)
+    app.config.from_object(config_class)
 
-    # Load configuration
-    app.config.from_object(Config)
+    os.makedirs(
+    os.path.join(app.config["BASE_DIR"], "instance"),
+    exist_ok=True
+    )
 
-    # Initialize database
     db.init_app(app)
 
-    # Temporary homepage route
+    from app import models  # noqa: F401
+    from app.seed import seed_default_categories
+
+    with app.app_context():
+        db.create_all()
+        seed_default_categories()
+
     @app.route("/")
     def home():
-        return "Hello, Expense Tracker is running!"
+        return render_template("home.html")
 
     return app
