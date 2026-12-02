@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if mode == "edit" else "Add" }} transaction{% endblock %}
+
+{% block content %}
+<h2>{{ "Edit" if mode == "edit" else "Add" }} transaction</h2>
+
+<form method="post" class="card form">
+    <label for="type">Type</label>
+    <select name="type" id="type">
+        <option value="expense" {{ "selected" if form.get("type") == "expense" }}>Expense</option>
+        <option value="income" {{ "selected" if form.get("type") == "income" }}>Income</option>
+    </select>
+    {% if errors.type %}<p class="error">{{ errors.type }}</p>{% endif %}
+
+    <label for="amount">Amount ({{ currency }})</label>
+    <input type="text" inputmode="decimal" name="amount" id="amount"
+           value="{{ form.get('amount', '') }}" placeholder="0.00">
+    {% if errors.amount %}<p class="error">{{ errors.amount }}</p>{% endif %}
+
+    <label for="category_id">Category</label>
+    <select name="category_id" id="category_id">
+        <option value="">Select category</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" data-type="{{ c.type }}"
+                {{ "selected" if form.get("category_id")|string == c.id|string }}>
+                {{ c.name }}
+            </option>
+        {% endfor %}
+    </select>
+    {% if errors.category_id %}<p class="error">{{ errors.category_id }}</p>{% endif %}
+
+    <label for="date">Date</label>
+    <input type="date" name="date" id="date" value="{{ form.get('date', '') }}">
+    {% if errors.date %}<p class="error">{{ errors.date }}</p>{% endif %}
+
+    <label for="note">Note (optional)</label>
+    <input type="text" name="note" id="note" maxlength="200" value="{{ form.get('note') or '' }}">
+    {% if errors.note %}<p class="error">{{ errors.note }}</p>{% endif %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn" href="{{ url_for('transactions.list_transactions') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transaction_form.js') }}"></script>
+{% endblock %}
