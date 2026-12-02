@@ -13,3 +13,5 @@ class Config:
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    CURRENCY_SYMBOL = "₹"
