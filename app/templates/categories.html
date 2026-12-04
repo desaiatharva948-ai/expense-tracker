@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+
+{% macro category_table(rows) %}
+{% if rows %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th class="num">Transactions</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for c, count in rows %}
+        <tr>
+            <td>{{ c.name }}</td>
+            <td class="num">{{ count }}</td>
+            <td class="actions">
+                <a href="{{ url_for('categories.edit_category', category_id=c.id) }}">Edit</a>
+                <form method="post"
+                      action="{{ url_for('categories.delete_category', category_id=c.id) }}"
+                      onsubmit="return confirm('Delete this category?');">
+                    <button type="submit" class="link-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">None yet.</p>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="page-head">
+    <h2>Categories</h2>
+    <a class="btn btn-primary" href="{{ url_for('categories.add_category') }}">+ Add category</a>
+</div>
+
+<h3>Expense categories</h3>
+{{ category_table(expense) }}
+
+<h3>Income categories</h3>
+{{ category_table(income) }}
+{% endblock %}
