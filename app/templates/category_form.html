@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if mode == "edit" else "Add" }} category{% endblock %}
+
+{% block content %}
+<h2>{{ "Edit" if mode == "edit" else "Add" }} category</h2>
+
+<form method="post" class="card form">
+    <label for="name">Name</label>
+    <input type="text" name="name" id="name" maxlength="50"
+           value="{{ form.get('name') or '' }}" autofocus>
+    {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+
+    <label for="type">Type</label>
+    {% if type_locked %}
+        {# Disabled fields are not submitted, so send the value in a hidden input #}
+        <select id="type" disabled>
+            <option>{{ category.type|capitalize }}</option>
+        </select>
+        <input type="hidden" name="type" value="{{ category.type }}">
+        <p class="hint">Type is locked because this category has transactions.</p>
+    {% else %}
+        <select name="type" id="type">
+            <option value="expense" {{ "selected" if form.get("type") == "expense" }}>Expense</option>
+            <option value="income" {{ "selected" if form.get("type") == "income" }}>Income</option>
+        </select>
+    {% endif %}
+    {% if errors.type %}<p class="error">{{ errors.type }}</p>{% endif %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn" href="{{ url_for('categories.list_categories') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
