@@ -76,3 +76,35 @@ td.actions a { margin-right: 0.75rem; color: #2c7be5; text-decoration: none; }
 .error { color: #d93025; margin: 0.25rem 0 0; font-size: 0.9rem; }
 h3 { margin: 2rem 0 0.5rem; }
 .hint { color: #666; font-size: 0.85rem; margin: 0.25rem 0 0; }
+
+.pos { color: #1e8e3e; }
+.neg { color: #d93025; }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin: 1rem 0;
+}
+.filters .hint { flex-basis: 100%; margin: 0; }
+.filter-field label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.2rem; }
+.filter-field select, .filter-field input {
+    padding: 0.4rem;
+    border: 1px solid #c5ccd4;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+.filter-buttons { display: flex; gap: 0.5rem; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+.stat { background: white; padding: 0.9rem 1rem; border-radius: 8px; }
+.stat span { display: block; font-size: 0.85rem; color: #666; }
+.stat strong { font-size: 1.25rem; }
+
+.tabs { display: flex; gap: 0.5rem; margin: 1rem 0; }
+.tabs a { padding: 0.4rem 1rem; border-radius: 6px; background: white; color: #222; text-decoration: none; border: 1px solid #c5ccd4; }
+.tabs a.active { background: #2c7be5; color: white; border-color: #2c7be5; }
+
+tfoot th { background: #f0f3f6; }
+td a { color: #2c7be5; text-decoration: none; }

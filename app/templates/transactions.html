@@ -1,10 +1,66 @@
 {% extends "base.html" %}
+{% from "_macros.html" import money with context %}
 {% block title %}Transactions{% endblock %}
 
 {% block content %}
 <div class="page-head">
     <h2>Transactions</h2>
     <a class="btn btn-primary" href="{{ url_for('transactions.add_transaction') }}">+ Add transaction</a>
+</div>
+
+<form method="get" class="card filters">
+    <div class="filter-field">
+        <label for="f-type">Type</label>
+        <select name="type" id="f-type">
+            <option value="">All</option>
+            <option value="expense" {{ "selected" if args.get("type") == "expense" }}>Expense</option>
+            <option value="income" {{ "selected" if args.get("type") == "income" }}>Income</option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="f-category">Category</label>
+        <select name="category_id" id="f-category">
+            <option value="">All</option>
+            <optgroup label="Expense">
+                {% for c in categories|selectattr("type", "equalto", "expense") %}
+                <option value="{{ c.id }}" {{ "selected" if args.get("category_id") == c.id|string }}>{{ c.name }}</option>
+                {% endfor %}
+            </optgroup>
+            <optgroup label="Income">
+                {% for c in categories|selectattr("type", "equalto", "income") %}
+                <option value="{{ c.id }}" {{ "selected" if args.get("category_id") == c.id|string }}>{{ c.name }}</option>
+                {% endfor %}
+            </optgroup>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="f-month">Month</label>
+        <input type="month" name="month" id="f-month" value="{{ args.get('month', '') }}">
+    </div>
+    <div class="filter-field">
+        <label for="f-from">From</label>
+        <input type="date" name="date_from" id="f-from" value="{{ args.get('date_from', '') }}">
+    </div>
+    <div class="filter-field">
+        <label for="f-to">To</label>
+        <input type="date" name="date_to" id="f-to" value="{{ args.get('date_to', '') }}">
+    </div>
+    <div class="filter-buttons">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <a class="btn" href="{{ url_for('transactions.list_transactions') }}">Clear</a>
+    </div>
+    <p class="hint">If you pick a month, it is used instead of From/To.</p>
+</form>
+
+{% for message in errors.values() %}
+<div class="flash flash-error">{{ message }}</div>
+{% endfor %}
+
+<div class="summary">
+    <div class="stat"><span>Income</span><strong class="pos">{{ money(summary.income) }}</strong></div>
+    <div class="stat"><span>Expense</span><strong class="neg">{{ money(summary.expense) }}</strong></div>
+    <div class="stat"><span>Net</span><strong class="{{ 'pos' if summary.net >= 0 else 'neg' }}">{{ money(summary.net) }}</strong></div>
+    <div class="stat"><span>Transactions</span><strong>{{ summary.count }}</strong></div>
 </div>
 
 {% if transactions %}
@@ -41,6 +97,8 @@
     </tbody>
 </table>
 </div>
+{% elif has_filters %}
+<p class="empty">No transactions match these filters.</p>
 {% else %}
 <p class="empty">No transactions yet. Add your first one!</p>
 {% endif %}

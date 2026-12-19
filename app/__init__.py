@@ -14,6 +14,7 @@ def create_app(config_class=Config):
 
     db.init_app(app)
 
+    from app.routes.reports import bp as reports_bp
     from app import models  # noqa: F401
     from app.seed import seed_default_categories
     from app.routes.transactions import bp as transactions_bp
@@ -21,6 +22,7 @@ def create_app(config_class=Config):
 
     app.register_blueprint(transactions_bp)
     app.register_blueprint(categories_bp)
+    app.register_blueprint(reports_bp)
 
     with app.app_context():
         db.create_all()
