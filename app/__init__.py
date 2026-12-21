@@ -1,4 +1,3 @@
-
 import os
 
 from flask import Flask, redirect, url_for
@@ -18,9 +17,13 @@ def create_app(config_class=Config):
     from app.seed import seed_default_categories
     from app.routes.transactions import bp as transactions_bp
     from app.routes.categories import bp as categories_bp
+    from app.routes.reports import bp as reports_bp
+    from app.routes.budgets import bp as budgets_bp
 
     app.register_blueprint(transactions_bp)
     app.register_blueprint(categories_bp)
+    app.register_blueprint(reports_bp)
+    app.register_blueprint(budgets_bp)
 
     with app.app_context():
         db.create_all()
