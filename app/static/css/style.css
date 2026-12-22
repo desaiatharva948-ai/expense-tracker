@@ -76,3 +76,12 @@ td.actions a { margin-right: 0.75rem; color: #2c7be5; text-decoration: none; }
 .error { color: #d93025; margin: 0.25rem 0 0; font-size: 0.9rem; }
 h3 { margin: 2rem 0 0.5rem; }
 .hint { color: #666; font-size: 0.85rem; margin: 0.25rem 0 0; }
+
+/* Phase 6 */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.chart-card h3 { margin: 0 0 0.75rem; font-size: 1rem; }
+.chart-card.wide { grid-column: 1 / -1; }
+.chart-box { position: relative; height: 260px; }
+.breakdown { margin-top: 1rem; }
+.breakdown table { font-size: 0.9rem; }
+.breakdown th, .breakdown td { padding: 0.4rem 0.5rem; }
