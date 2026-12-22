@@ -1,9 +1,18 @@
+
+/* ========================================
+   Global Styles
+======================================== */
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     background: #f5f7fa;
     color: #222;
 }
+
+/* ========================================
+   Header and Navigation
+======================================== */
 
 header {
     background: #2c3e50;
@@ -15,13 +24,43 @@ header {
     flex-wrap: wrap;
     gap: 0.5rem;
 }
-header h1 { margin: 0; font-size: 1.3rem; }
-header nav a { color: #dfe6ee; text-decoration: none; margin-left: 1rem; }
-header nav a:hover { color: white; }
 
-main { padding: 2rem; max-width: 900px; margin: 0 auto; }
+header h1 {
+    margin: 0;
+    font-size: 1.3rem;
+}
 
-.page-head { display: flex; justify-content: space-between; align-items: center; }
+header nav a {
+    color: #dfe6ee;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+header nav a:hover {
+    color: white;
+}
+
+/* ========================================
+   Main Layout
+======================================== */
+
+main {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   Buttons
+======================================== */
 
 .btn {
     display: inline-block;
@@ -34,17 +73,77 @@ main { padding: 2rem; max-width: 900px; margin: 0 auto; }
     cursor: pointer;
     font-size: 0.95rem;
 }
-.btn-primary { background: #2c7be5; border-color: #2c7be5; color: white; }
 
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; }
-th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #eef1f4; }
-th.num, td.num { text-align: right; white-space: nowrap; }
-td.income { color: #1e8e3e; font-weight: bold; }
-td.expense { color: #d93025; font-weight: bold; }
-td.actions { white-space: nowrap; }
-td.actions form { display: inline; }
-td.actions a { margin-right: 0.75rem; color: #2c7be5; text-decoration: none; }
+.btn-primary {
+    background: #2c7be5;
+    border-color: #2c7be5;
+    color: white;
+}
+
+/* ========================================
+   Tables
+======================================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #eef1f4;
+}
+
+th.num,
+td.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.income {
+    color: #1e8e3e;
+    font-weight: bold;
+}
+
+td.expense {
+    color: #d93025;
+    font-weight: bold;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+td.actions form {
+    display: inline;
+}
+
+td.actions a {
+    margin-right: 0.75rem;
+    color: #2c7be5;
+    text-decoration: none;
+}
+
+tfoot th {
+    background: #f0f3f6;
+}
+
+td a {
+    color: #2c7be5;
+    text-decoration: none;
+}
+
+/* ========================================
+   Delete Link
+======================================== */
 
 .link-danger {
     background: none;
@@ -55,16 +154,28 @@ td.actions a { margin-right: 0.75rem; color: #2c7be5; text-decoration: none; }
     padding: 0;
 }
 
-.empty { color: #666; margin-top: 2rem; }
+/* ========================================
+   Cards and Forms
+======================================== */
 
-.flash { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
-.flash-success { background: #e6f4ea; color: #1e6b32; }
-.flash-error { background: #fce8e6; color: #a50e0e; }
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
 
-.card { background: white; padding: 1.5rem; border-radius: 8px; }
-.form { max-width: 480px; }
-.form label { display: block; margin: 1rem 0 0.25rem; font-weight: bold; }
-.form input, .form select {
+.form {
+    max-width: 480px;
+}
+
+.form label {
+    display: block;
+    margin: 1rem 0 0.25rem;
+    font-weight: bold;
+}
+
+.form input,
+.form select {
     width: 100%;
     padding: 0.5rem;
     border: 1px solid #c5ccd4;
@@ -72,16 +183,367 @@ td.actions a { margin-right: 0.75rem; color: #2c7be5; text-decoration: none; }
     font-size: 1rem;
     box-sizing: border-box;
 }
-.form-actions { margin-top: 1.5rem; display: flex; gap: 0.5rem; }
-.error { color: #d93025; margin: 0.25rem 0 0; font-size: 0.9rem; }
-h3 { margin: 2rem 0 0.5rem; }
-.hint { color: #666; font-size: 0.85rem; margin: 0.25rem 0 0; }
 
-/* Phase 6 */
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-.chart-card h3 { margin: 0 0 0.75rem; font-size: 1rem; }
-.chart-card.wide { grid-column: 1 / -1; }
-.chart-box { position: relative; height: 260px; }
-.breakdown { margin-top: 1rem; }
-.breakdown table { font-size: 0.9rem; }
-.breakdown th, .breakdown td { padding: 0.4rem 0.5rem; }
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.error {
+    color: #d93025;
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Empty States and Messages
+======================================== */
+
+.empty {
+    color: #666;
+    margin-top: 2rem;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.flash-success {
+    background: #e6f4ea;
+    color: #1e6b32;
+}
+
+.flash-error {
+    background: #fce8e6;
+    color: #a50e0e;
+}
+
+.flash-warning {
+    background: #fff4e5;
+    color: #8a5200;
+}
+
+.flash-info {
+    background: #e8f0fe;
+    color: #174ea6;
+}
+
+/* ========================================
+   Phase 3 - Categories
+======================================== */
+
+h3 {
+    margin: 2rem 0 0.5rem;
+}
+
+.hint {
+    color: #666;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+}
+
+/* ========================================
+   Phase 4 - Filters and Totals
+======================================== */
+
+.pos {
+    color: #1e8e3e;
+}
+
+.neg {
+    color: #d93025;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin: 1rem 0;
+}
+
+.filters .hint {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.filter-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.filter-field select,
+.filter-field input {
+    padding: 0.4rem;
+    border: 1px solid #c5ccd4;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Summary Cards */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat {
+    background: white;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+}
+
+.stat span {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.stat strong {
+    font-size: 1.25rem;
+}
+
+/* Tabs */
+
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.tabs a {
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    background: white;
+    color: #222;
+    text-decoration: none;
+    border: 1px solid #c5ccd4;
+}
+
+.tabs a.active {
+    background: #2c7be5;
+    color: white;
+    border-color: #2c7be5;
+}
+
+/* ========================================
+   Phase 5 - Monthly Budgets
+======================================== */
+
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1rem 0 0;
+}
+
+.inline-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.inline-form input {
+    padding: 0.4rem;
+    border: 1px solid #c5ccd4;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.month-title {
+    margin-top: 1rem;
+}
+
+.budget-card {
+    margin-bottom: 0.75rem;
+}
+
+.budget-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.budget-actions form {
+    display: inline;
+}
+
+.budget-actions a {
+    margin-right: 0.75rem;
+    color: #2c7be5;
+    text-decoration: none;
+}
+
+/* Budget Progress Bar */
+
+.progress {
+    background: #e6eaee;
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 0.6rem 0 0.3rem;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.progress-fill.ok {
+    background: #1e8e3e;
+}
+
+.progress-fill.warning {
+    background: #f29900;
+}
+
+.progress-fill.over {
+    background: #d93025;
+}
+
+.progress-text {
+    margin: 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* Budget Status Badges */
+
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-left: 0.4rem;
+}
+
+.badge.ok {
+    background: #e6f4ea;
+    color: #1e6b32;
+}
+
+.badge.warning {
+    background: #fff4e5;
+    color: #8a5200;
+}
+
+.badge.over {
+    background: #fce8e6;
+    color: #a50e0e;
+}
+
+.copy-form {
+    margin-top: 2rem;
+}
+
+/* ========================================
+   Phase 6 - Dashboard
+======================================== */
+
+/* Dashboard Chart Grid */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.chart-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+}
+
+.chart-card.wide {
+    grid-column: 1 / -1;
+}
+
+.chart-box {
+    position: relative;
+    height: 260px;
+}
+
+/* Dashboard Breakdown */
+
+.breakdown {
+    margin-top: 1rem;
+}
+
+.breakdown table {
+    font-size: 0.9rem;
+}
+
+.breakdown th,
+.breakdown td {
+    padding: 0.4rem 0.5rem;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
+
+    header {
+        padding: 1rem;
+    }
+
+    header nav a {
+        margin-left: 0.5rem;
+    }
+
+    .page-head {
+        align-items: flex-start;
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card.wide {
+        grid-column: auto;
+    }
+
+    .chart-box {
+        height: 230px;
+    }
+
+    .filters {
+        align-items: stretch;
+    }
+
+    .filter-field {
+        width: 100%;
+    }
+
+    .filter-field select,
+    .filter-field input {
+        width: 100%;
+    }
+
+    .budget-head {
+        align-items: flex-start;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+}

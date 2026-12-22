@@ -1,0 +1,23 @@
+{% macro money(value) -%}
+{{ "-" if value < 0 }}{{ currency }}{{ "%.2f"|format(value|abs) }}
+{%- endmacro %}
+
+{% macro budget_bar(s) %}
+<div class="progress">
+    <div class="progress-fill {{ s.level }}" style="width: {{ s.bar_percent }}%"></div>
+</div>
+<p class="progress-text">
+    {{ money(s.spent) }} of {{ money(s.limit) }} used ({{ s.percent }}%) &middot;
+    {% if s.remaining >= 0 %}{{ money(s.remaining) }} left{% else %}{{ money(s.remaining|abs) }} over{% endif %}
+</p>
+{% endmacro %}
+
+{% macro status_badge(s) -%}
+{% if s.level == "over" -%}
+<span class="badge over">{{ "Over budget" if s.remaining < 0 else "Limit reached" }}</span>
+{%- elif s.level == "warning" -%}
+<span class="badge warning">Almost used</span>
+{%- else -%}
+<span class="badge ok">On track</span>
+{%- endif %}
+{%- endmacro %}
