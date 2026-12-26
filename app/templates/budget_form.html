@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if mode == "edit" else "Set" }} budget{% endblock %}
+
+{% block content %}
+<h2>{{ "Edit" if mode == "edit" else "Set" }} budget</h2>
+
+<form method="post" class="card form">
+    {% if mode == "add" %}
+        <label for="month">Month</label>
+        <input type="month" name="month" id="month" value="{{ form.get('month') or '' }}">
+        {% if errors.month %}<p class="error">{{ errors.month }}</p>{% endif %}
+
+        <label for="category_id">Category</label>
+        <select name="category_id" id="category_id">
+            <option value="">Overall (all expenses)</option>
+            {% for c in categories %}
+                <option value="{{ c.id }}" {{ "selected" if form.get("category_id")|string == c.id|string }}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        {% if errors.category_id %}<p class="error">{{ errors.category_id }}</p>{% endif %}
+    {% else %}
+        <p><strong>{{ month_label }}</strong> &middot;
+           {{ budget.category.name if budget.category else "Overall (all expenses)" }}</p>
+        <p class="hint">Month and category can't be changed. Delete this budget and create a new one instead.</p>
+    {% endif %}
+
+    <label for="limit_amount">Limit ({{ currency }})</label>
+    <input type="text" inputmode="decimal" name="limit_amount" id="limit_amount"
+           value="{{ form.get('limit_amount') or '' }}" placeholder="0.00" autofocus>
+    {% if errors.limit_amount %}<p class="error">{{ errors.limit_amount }}</p>{% endif %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn" href="{{ url_for('budgets.list_budgets') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

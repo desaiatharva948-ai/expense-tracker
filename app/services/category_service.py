@@ -1,7 +1,7 @@
 from sqlalchemy import func
 
 from app.extensions import db
-from app.models import Category, Transaction, EXPENSE, INCOME
+from app.models import Budget, Category, Transaction, EXPENSE, INCOME
 
 MAX_NAME_LENGTH = 50
 
@@ -85,6 +85,12 @@ def delete_category(category):
             f'Cannot delete "{category.name}": {count} {noun} it. '
             "Move or delete those transactions first."
         )
+    name = category.name
+    budget_count = Budget.query.filter_by(category_id=category.id).count()
     db.session.delete(category)
     db.session.commit()
-    return True, f'Category "{category.name}" deleted.'
+
+    message = f'Category "{name}" deleted.'
+    if budget_count:
+        message += f" Its {budget_count} budget(s) were also removed."
+    return True, message

@@ -29,8 +29,17 @@ def _render_form(mode, form, errors, transaction=None, status=200):
 
 @bp.route("/")
 def list_transactions():
+    filters, errors = service.parse_filters(request.args)
+    transactions = service.list_transactions(filters)
+    has_filters = any(request.args.get(k) for k in service.FILTER_KEYS)
     return render_template(
-        "transactions.html", transactions=service.list_transactions()
+        "transactions.html",
+        transactions=transactions,
+        summary=service.summarize(transactions),
+        args=request.args,
+        errors=errors,
+        categories=_categories(),
+        has_filters=has_filters,
     )
 
 
