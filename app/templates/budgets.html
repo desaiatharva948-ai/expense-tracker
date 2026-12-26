@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money, budget_bar, status_badge with context %}
+{% block title %}Budgets{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h2>Budgets</h2>
+    <a class="btn btn-primary" href="{{ url_for('budgets.add_budget', month=month_str) }}">+ Set budget</a>
+</div>
+
+<div class="month-nav">
+    <a class="btn" href="{{ url_for('budgets.list_budgets', month=prev_month) }}">&larr; Prev</a>
+    <form method="get" class="inline-form">
+        <input type="month" name="month" value="{{ month_str }}">
+        <button type="submit" class="btn">Go</button>
+    </form>
+    <a class="btn" href="{{ url_for('budgets.list_budgets', month=next_month) }}">Next &rarr;</a>
+</div>
+
+<h3 class="month-title">{{ month_label }}</h3>
+
+{% for s in overview.alerts %}
+<div class="flash {{ 'flash-error' if s.level == 'over' else 'flash-warning' }}">
+    <strong>{{ s.name }}:</strong>
+    {% if s.remaining < 0 %}over budget by {{ money(s.remaining|abs) }}.
+    {% elif s.level == 'over' %}budget fully used.
+    {% else %}{{ s.percent }}% used, {{ money(s.remaining) }} left.
+    {% endif %}
+</div>
+{% endfor %}
+
+<h3>Overall monthly budget</h3>
+{% if overview.overall %}
+{% set s = overview.overall %}
+<div class="card budget-card">
+    <div class="budget-head">
+        <span><strong>{{ s.name }}</strong> {{ status_badge(s) }}</span>
+        <span class="budget-actions">
+            <a href="{{ url_for('budgets.edit_budget', budget_id=s.budget.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('budgets.delete_budget', budget_id=s.budget.id) }}"
+                  onsubmit="return confirm('Delete this budget?');">
+                <button type="submit" class="link-danger">Delete</button>
+            </form>
+        </span>
+    </div>
+    {{ budget_bar(s) }}
+</div>
+{% else %}
+<p class="empty">No overall budget for {{ month_label }}. Spent so far: {{ money(overview.total_spent) }}.</p>
+{% endif %}
+
+<h3>Category budgets</h3>
+{% for s in overview.categories %}
+<div class="card budget-card">
+    <div class="budget-head">
+        <span><strong>{{ s.name }}</strong> {{ status_badge(s) }}</span>
+        <span class="budget-actions">
+            <a href="{{ url_for('budgets.edit_budget', budget_id=s.budget.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('budgets.delete_budget', budget_id=s.budget.id) }}"
+                  onsubmit="return confirm('Delete this budget?');">
+                <button type="submit" class="link-danger">Delete</button>
+            </form>
+        </span>
+    </div>
+    {{ budget_bar(s) }}
+</div>
+{% else %}
+<p class="empty">No category budgets for {{ month_label }}.</p>
+{% endfor %}
+
+<form method="post" action="{{ url_for('budgets.copy_budgets') }}" class="copy-form">
+    <input type="hidden" name="month" value="{{ month_str }}">
+    <button type="submit" class="btn">Copy budgets from {{ prev_label }}</button>
+    <p class="hint">Existing budgets in {{ month_label }} are not changed.</p>
+</form>
+{% endblock %}

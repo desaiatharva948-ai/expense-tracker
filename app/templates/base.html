@@ -10,7 +10,11 @@
     <header>
         <h1>Personal Expense Tracker</h1>
         <nav>
+            <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
             <a href="{{ url_for('transactions.list_transactions') }}">Transactions</a>
+            <a href="{{ url_for('reports.totals') }}">Totals</a>
+            <a href="{{ url_for('budgets.list_budgets') }}">Budgets</a>
+            <a href="{{ url_for('insights.index') }}">Insights</a>
             <a href="{{ url_for('categories.list_categories') }}">Categories</a>
         </nav>
     </header>

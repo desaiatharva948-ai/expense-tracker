@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money with context %}
+{% block title %}Totals{% endblock %}
+
+{% block content %}
+<h2>Totals</h2>
+
+<div class="tabs">
+    <a class="{{ 'active' if view == 'daily' }}" href="{{ url_for('reports.totals', view='daily') }}">Daily</a>
+    <a class="{{ 'active' if view == 'monthly' }}" href="{{ url_for('reports.totals', view='monthly') }}">Monthly</a>
+</div>
+
+{% if view == "daily" %}
+<form method="get" class="card filters">
+    <input type="hidden" name="view" value="daily">
+    <div class="filter-field">
+        <label for="month">Month</label>
+        <input type="month" name="month" id="month" value="{{ month_str }}">
+    </div>
+    <div class="filter-buttons"><button type="submit" class="btn btn-primary">Show</button></div>
+</form>
+
+<h3>{{ month_label }}</h3>
+{% if rows %}
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Day</th><th class="num">Income</th><th class="num">Expense</th><th class="num">Net</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr>
+            <td>{{ r.date.strftime("%a, %d %b") }}</td>
+            <td class="num pos">{{ money(r.income) }}</td>
+            <td class="num neg">{{ money(r.expense) }}</td>
+            <td class="num {{ 'pos' if r.net >= 0 else 'neg' }}">{{ money(r.net) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <th>Month total</th>
+            <th class="num">{{ money(total.income) }}</th>
+            <th class="num">{{ money(total.expense) }}</th>
+            <th class="num">{{ money(total.net) }}</th>
+        </tr>
+    </tfoot>
+</table>
+</div>
+{% else %}
+<p class="empty">No transactions in {{ month_label }}.</p>
+{% endif %}
+
+{% else %}
+<form method="get" class="card filters">
+    <input type="hidden" name="view" value="monthly">
+    <div class="filter-field">
+        <label for="year">Year</label>
+        <input type="number" name="year" id="year" min="1900" max="2100" value="{{ year }}">
+    </div>
+    <div class="filter-buttons"><button type="submit" class="btn btn-primary">Show</button></div>
+</form>
+
+<h3>{{ year }}</h3>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expense</th><th class="num">Net</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr>
+            <td>
+                <a href="{{ url_for('transactions.list_transactions', month=r.month.strftime('%Y-%m')) }}">{{ r.month.strftime("%B") }}</a>
+            </td>
+            <td class="num pos">{{ money(r.income) }}</td>
+            <td class="num neg">{{ money(r.expense) }}</td>
+            <td class="num {{ 'pos' if r.net >= 0 else 'neg' }}">{{ money(r.net) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <th>Year total</th>
+            <th class="num">{{ money(total.income) }}</th>
+            <th class="num">{{ money(total.expense) }}</th>
+            <th class="num">{{ money(total.net) }}</th>
+        </tr>
+    </tfoot>
+</table>
+</div>
+{% endif %}
+{% endblock %}

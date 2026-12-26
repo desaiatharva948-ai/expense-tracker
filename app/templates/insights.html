@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money with context %}
+{% block title %}Insights{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h2>Savings insights</h2>
+</div>
+
+<div class="month-nav">
+    <a class="btn" href="{{ url_for('insights.index', month=prev_month) }}">&larr; Prev</a>
+    <form method="get" class="inline-form">
+        <input type="month" name="month" value="{{ month_str }}">
+        <button type="submit" class="btn">Go</button>
+    </form>
+    <a class="btn" href="{{ url_for('insights.index', month=next_month) }}">Next &rarr;</a>
+</div>
+
+<h3 class="month-title">{{ month_label }}</h3>
+
+<div class="flash {{ data.banner_class }}">{{ data.message }}</div>
+
+<div class="summary">
+    <div class="stat"><span>Income</span><strong class="pos">{{ money(data.income) }}</strong></div>
+    <div class="stat"><span>Expense</span><strong class="neg">{{ money(data.expense) }}</strong></div>
+    <div class="stat"><span>Savings</span><strong class="{{ 'pos' if data.savings >= 0 else 'neg' }}">{{ money(data.savings) }}</strong></div>
+    <div class="stat">
+        <span>Savings rate</span>
+        <strong class="{{ 'pos' if data.rate is not none and data.rate >= 0 else 'neg' if data.rate is not none }}">
+            {% if data.rate is not none %}{{ data.rate }}%{% else %}&mdash;{% endif %}
+        </strong>
+    </div>
+</div>
+
+<div class="compare">
+    <strong>Compared with {{ data.comparison.prev_label }}</strong>
+    {% if data.comparison.has_previous %}
+        {% set change = data.comparison.expense_change %}
+        <p>
+            Spending
+            {% if change > 0 %}
+                is <span class="neg">up {{ money(change) }}</span>
+            {% elif change < 0 %}
+                is <span class="pos">down {{ money(change|abs) }}</span>
+            {% else %}
+                is unchanged
+            {% endif %}
+            {% if data.comparison.expense_change_pct is not none and change != 0 %}
+                ({{ "%.1f"|format(data.comparison.expense_change_pct|abs) }}%)
+            {% endif %}
+        </p>
+        {% set sc = data.comparison.savings_change %}
+        <p>
+            Savings
+            {% if sc > 0 %}
+                <span class="pos">improved by {{ money(sc) }}</span>
+            {% elif sc < 0 %}
+                <span class="neg">dropped by {{ money(sc|abs) }}</span>
+            {% else %}
+                are unchanged
+            {% endif %}
+        </p>
+    {% else %}
+        <p class="hint">No transactions in {{ data.comparison.prev_label }} to compare with.</p>
+    {% endif %}
+</div>
+
+<div class="summary">
+    <div class="stat">
+        <span>Average spend per day</span>
+        <strong>{% if data.daily_average is not none %}{{ money(data.daily_average) }}{% else %}&mdash;{% endif %}</strong>
+        {% if data.days %}<small>over {{ data.days }} day{{ "" if data.days == 1 else "s" }}</small>{% endif %}
+    </div>
+    <div class="stat">
+        <span>Biggest expense</span>
+        {% if data.biggest %}
+            <strong class="neg">{{ money(data.biggest.amount) }}</strong>
+            <small>{{ data.biggest.category.name }}, {{ data.biggest.date.strftime("%d %b") }}</small>
+        {% else %}
+            <strong>&mdash;</strong>
+        {% endif %}
+    </div>
+</div>
+
+<h3>Top spending categories</h3>
+{% if data.categories %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th class="num">Spent</th>
+            <th class="num">Share</th>
+            <th class="num">vs last month</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for c in data.categories %}
+        <tr>
+            <td>{{ c.name }}</td>
+            <td class="num">{{ money(c.amount) }}</td>
+            <td class="num">{{ c.percent }}%</td>
+            <td class="num {{ 'neg' if c.change > 0 else 'pos' if c.change < 0 }}">
+                {% if c.change == 0 %}no change{% else %}{{ "+" if c.change > 0 }}{{ money(c.change) }}{% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">No expenses in {{ month_label }}.</p>
+{% endif %}
+
+<h3>Savings over the last 6 months</h3>
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th class="num">Income</th>
+            <th class="num">Expense</th>
+            <th class="num">Savings</th>
+            <th class="num">Rate</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for r in data.months %}
+        <tr>
+            <td>{{ r.label }}</td>
+            <td class="num">{{ money(r.income) }}</td>
+            <td class="num">{{ money(r.expense) }}</td>
+            <td class="num {{ 'pos' if r.savings >= 0 else 'neg' }}">{{ money(r.savings) }}</td>
+            <td class="num">{% if r.rate is not none %}{{ r.rate }}%{% else %}&mdash;{% endif %}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <th>6-month total</th>
+            <th></th>
+            <th></th>
+            <th class="num">{{ money(data.months_total) }}</th>
+            <th></th>
+        </tr>
+    </tfoot>
+</table>
+</div>
+{% endblock %}
